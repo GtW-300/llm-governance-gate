@@ -14,4 +14,7 @@ logs/
 
 .vscode/
 .idea/
-Thumbs.dbreports/
+Thumbs.db
+reports/
+
+
