@@ -25,7 +25,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Restore KPI history from earlier runs
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: reports/kpi_history.csv
           key: kpi-history-${{ github.run_id }}
@@ -40,14 +40,14 @@ jobs:
 
       - name: Save KPI history for the next run
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: reports/kpi_history.csv
           key: kpi-history-${{ github.run_id }}
 
       - name: Upload reports as evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: governance-reports
           path: reports/
