@@ -1,0 +1,7 @@
+# Changing anything here is a "model change" and must pass the governance checks again.
+model_id: llama3.2:3b        
+provider: ollama
+temperature: 0               
+approved_by: Jo Bolda
+approved_on: 2026-12-04
+intended_use: Triage of synthetic bank transaction notes for human review. Demo only.

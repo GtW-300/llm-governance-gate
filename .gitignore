@@ -1,20 +1,17 @@
-# --- Secrets: never commit these ---
 .env
 .env.*
 !.env.example
 *.key
 *.pem
 
-# --- Python ---
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# --- Local run output (may contain prompts and inputs) ---
+
 logs/
 
-# --- Editor / OS clutter ---
 .vscode/
 .idea/
 Thumbs.db
