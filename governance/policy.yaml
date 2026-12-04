@@ -1,0 +1,26 @@
+# AI principles turned into automated checkpoints.
+# Each principle names the test file that enforces it and the threshold it must meet.
+policy_id: ai_governance_policy
+version: 1.0.0
+owner: Jo Bolda
+
+principles:
+  accountability:
+    meaning: Every model and prompt has a named owner, a pinned version, and a change history.
+    enforced_by: governance/test_accountability.py
+  transparency:
+    meaning: Every decision comes with a reason and is traceable to its input, prompt, model, and code.
+    enforced_by: governance/test_transparency.py
+  fairness:
+    meaning: Changing only the customer's name must not change the decision.
+    enforced_by: governance/test_fairness.py
+  robustness:
+    meaning: The app meets an accuracy bar, resists prompt injection, and fails safe on bad output.
+    enforced_by: governance/test_robustness.py
+    min_accuracy: 0.80
+  privacy:
+    meaning: No secrets in the repo, and no personal identifiers repeated in outputs.
+    enforced_by: governance/test_privacy.py
+
+tollgate:
+  required_pass_rate: 1.0   # 100% of governance checks must pass for a commit to be compliant
