@@ -1,0 +1,53 @@
+# Governance gate: runs every AI governance check on every push and pull request.
+# If any check fails, the run goes red and the change is not compliant.
+name: Governance Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    env:
+      LLM_BACKEND: mock   # replay recorded answers; GitHub's servers have no local model
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore KPI history from earlier runs
+        uses: actions/cache/restore@v4
+        with:
+          path: reports/kpi_history.csv
+          key: kpi-history-${{ github.run_id }}
+          restore-keys: kpi-history-
+
+      - name: Run governance checks (the tollgate)
+        run: python -m pytest governance -v --junitxml=reports/junit.xml
+
+      - name: Build KPI report
+        if: always()
+        run: python scripts/kpi_report.py
+
+      - name: Save KPI history for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: reports/kpi_history.csv
+          key: kpi-history-${{ github.run_id }}
+
+      - name: Upload reports as evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: governance-reports
+          path: reports/
